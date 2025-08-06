@@ -1,26 +1,33 @@
 # Import necessary packages
-from ibm_watsonx_ai import Credentials
-from ibm_watsonx_ai import APIClient
-from ibm_watsonx_ai.foundation_models import Model, ModelInference
+from ibm_watsonx_ai.foundation_models import ModelInference
 from ibm_watsonx_ai.foundation_models.schema import TextChatParameters
-from ibm_watsonx_ai.metanames import GenTextParamsMetaNames
 import gradio as gr
+from dotenv import load_dotenv
+import os
+
+# Load environment variables from .env file
+load_dotenv()
+
+# Set up the API key and project ID for IBM Watson 
+apikey = os.getenv("watsonx_API")
+project_id = os.getenv("project_id")
 
 # Model and project settings
 model_id = "meta-llama/llama-3-2-11b-vision-instruct"  # Directly specifying the LLAMA3 model
 
 # Set credentials to use the model
-credentials = Credentials(
-                   url = "https://us-south.ml.cloud.ibm.com",
-                  )
+credentials = {
+    "apikey": apikey,
+    # url is the endpoint for the IBM Watson service
+    # This URL is typically provided in the IBM Cloud dashboard for your service instance
+    "url": "https://us-south.ml.cloud.ibm.com"
+}
 
 # Generation parameters
 params = TextChatParameters(
     temperature=0.5,    # Temperature controls randomness of response, higher the temperature the more randomness
-    max_tokens=1024
+    max_tokens=1536     # Maximum number of tokens to generate in the response
 )
-
-project_id = "skills-network"
 
 # Initialize the model
 model = ModelInference(
